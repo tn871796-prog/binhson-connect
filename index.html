@@ -53,7 +53,8 @@ console.log('BinhSon Connect: Supabase đã được khởi tạo');
 let user = null;
 let profile = null;
 
-let posts = JSON.parse(localStorage.getItem('bs_posts') || '[]');
+let posts = [];
+let postsLoading = false;
 let activeView='home', activeCategory='';
 const samples=[
 {id:'sample1',name:'Ban biên tập BinhSon Connect',initial:'B',time:'Bài viết mẫu',title:'Chào mừng đến với BinhSon Connect!',body:'Đây là không gian cộng đồng để học sinh và thầy cô chia sẻ hình ảnh, bài viết, kiến thức và những hoạt động ý nghĩa trong trường học. Hãy đăng nhập để tạo bài viết đầu tiên nhé!',category:'Cộng đồng',likes:8,liked:false,comments:[]},
@@ -63,7 +64,7 @@ function save(){localStorage.setItem('bs_posts',JSON.stringify(posts))}
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
  let q=($('#search').value||'').toLowerCase();
- let source=posts.length?posts:samples;
+ let source=posts;
  let list=source.filter(p=>(p.title+' '+p.body+' '+p.name+' '+p.category).toLowerCase().includes(q));
  if(activeView==='category') list=list.filter(p=>(p.category||'').toLowerCase()===activeCategory.toLowerCase());
  if($('#sort').value==='old') list=list.slice().reverse();
@@ -110,10 +111,76 @@ async function loadUser(session) {
         avatar_url: profile?.avatar_url || null
     };
 
-    updateUser();
-    render();
+        updateUser();
+    await loadPosts();
 }
+// LẤY BÀI VIẾT TỪ SUPABASE
+async function loadPosts() {
+    if (!user) {
+        posts = [];
+        render();
+        return;
+    }
 
+    postsLoading = true;
+    render();
+
+    try {
+        const { data, error } = await supabaseClient
+            .from('posts')
+            .select('id, user_id, title, body, category, status, created_at')
+            .eq('status', 'published')
+            .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        const userIds = [...new Set(data.map(p => p.user_id))];
+
+        let profiles = [];
+
+        if (userIds.length > 0) {
+            const result = await supabaseClient
+                .from('profiles')
+                .select('id, display_name')
+                .in('id', userIds);
+
+            if (result.error) throw result.error;
+
+            profiles = result.data || [];
+        }
+
+        const profileMap = {};
+
+        profiles.forEach(p => {
+            profileMap[p.id] = p.display_name;
+        });
+
+        posts = data.map(p => {
+            const name = profileMap[p.user_id] || 'Thành viên';
+
+            return {
+                id: p.id,
+                name,
+                initial: initials(name),
+                time: new Date(p.created_at).toLocaleString('vi-VN'),
+                title: p.title,
+                body: p.body,
+                category: p.category,
+                likes: 0,
+                liked: false,
+                comments: [],
+                image: null
+            };
+        });
+
+    } catch (error) {
+        console.error('Lỗi tải bài viết:', error);
+        alert('Không thể tải bài viết: ' + error.message);
+    } finally {
+        postsLoading = false;
+        render();
+    }
+}
 // Theo dõi trạng thái đăng nhập
 supabaseClient.auth.onAuthStateChange(
     (_event, session) => {
