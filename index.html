@@ -831,7 +831,7 @@ document.querySelector('.side').addEventListener('click',e=>{
  activeView=nav.dataset.view||'home';
  activeCategory=nav.dataset.category||'';
  render();
-});
+}); 
 $('#feed').addEventListener('click',e=>{
  const card=e.target.closest('[data-explore-category]');
  if(!card)return;
