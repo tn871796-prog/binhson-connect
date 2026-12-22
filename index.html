@@ -855,6 +855,12 @@ $('#userAvatar').onclick = () => {
             <span class="meta">${safe(user.email)}</span>
         </p>
         <p class="meta">Vai trò: ${safe(user.role)}</p>
+
+${user.role === 'admin' ? `
+    <button class="btn light" id="adminManage">
+        ⚙ Quản lý bài viết
+    </button>
+` : ''}
         ${user.role === 'admin' ? `
     <button class="btn light" id="adminManage">
         ⚙ Quản lý bài viết
