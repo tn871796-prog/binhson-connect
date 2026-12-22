@@ -304,7 +304,93 @@ function auth(mode) {
     };
 }
 
-function composer(){if(!user){auth('login');return}showModal(`<button class="close" id="close">Đóng</button><h2>Tạo bài viết</h2><label class="field"><span>Tiêu đề</span><input id="postTitle" maxlength="120" placeholder="Bạn muốn chia sẻ điều gì?"></label><label class="field"><span>Nội dung</span><textarea id="postBody" maxlength="5000" placeholder="Viết nội dung bài viết..."></textarea></label><label class="field"><span>Chủ đề</span><select id="postCategory"><option>Học tập</option><option>Hoạt động trường</option><option>Thành tích</option><option>Chia sẻ kiến thức</option><option>Khác</option></select></label><label class="field"><span>Hình ảnh (tùy chọn)</span><input id="postImage" type="file" accept="image/*"></label><div class="modalrow"><button class="btn primary" id="publish">Đăng bài</button></div>`);$('#close').onclick=closeModal;$('#publish').onclick=()=>{let title=$('#postTitle').value.trim(),body=$('#postBody').value.trim(),file=$('#postImage').files[0];if(!title||!body)return alert('Hãy nhập tiêu đề và nội dung.');const add=image=>{posts.unshift({id:'p'+Date.now(),name:user.name,initial:initials(user.name),time:new Date().toLocaleString('vi-VN'),title,body,image,category:$('#postCategory').value,likes:0,liked:false,comments:[]});save();closeModal();render()};if(file){if(file.size>1500000)return alert('Ảnh xem trước tối đa 1,5 MB.');let r=new FileReader();r.onload=()=>add(r.result);r.readAsDataURL(file)}else add(null)}}
+
+async function composer() {
+    if (!user) {
+        auth('login');
+        return;
+    }
+
+    showModal(`
+        <button class="close" id="close">Đóng</button>
+        <h2>Tạo bài viết</h2>
+
+        <label class="field">
+            <span>Tiêu đề</span>
+            <input id="postTitle" maxlength="120"
+                   placeholder="Bạn muốn chia sẻ điều gì?">
+        </label>
+
+        <label class="field">
+            <span>Nội dung</span>
+            <textarea id="postBody" maxlength="5000"
+                      placeholder="Viết nội dung bài viết..."></textarea>
+        </label>
+
+        <label class="field">
+            <span>Chủ đề</span>
+            <select id="postCategory">
+                <option>Học tập</option>
+                <option>Hoạt động trường</option>
+                <option>Thành tích</option>
+                <option>Chia sẻ kiến thức</option>
+                <option>Khác</option>
+            </select>
+        </label>
+
+        <p class="meta">
+            Bài viết sẽ được gửi để chờ duyệt trước khi xuất hiện công khai.
+        </p>
+
+        <div class="modalrow">
+            <button class="btn primary" id="publish">Gửi bài viết</button>
+        </div>
+    `);
+
+    $('#close').onclick = closeModal;
+
+    $('#publish').onclick = async () => {
+        const title = $('#postTitle').value.trim();
+        const body = $('#postBody').value.trim();
+        const category = $('#postCategory').value;
+
+        if (!title || !body) {
+            alert('Hãy nhập tiêu đề và nội dung.');
+            return;
+        }
+
+        const button = $('#publish');
+        button.disabled = true;
+        button.textContent = 'Đang gửi...';
+
+        try {
+            const { error } = await supabaseClient
+                .from('posts')
+                .insert({
+                    user_id: user.id,
+                    title: title,
+                    body: body,
+                    category: category
+                });
+
+            if (error) throw error;
+
+            closeModal();
+
+            alert(
+                'Gửi bài viết thành công! Bài viết đang chờ quản trị viên duyệt.'
+            );
+
+            await loadPosts();
+
+        } catch (error) {
+            alert('Không thể đăng bài: ' + error.message);
+
+            button.disabled = false;
+            button.textContent = 'Gửi bài viết';
+        }
+    };
+}
 
 document.querySelector('.side').addEventListener('click',e=>{
  const nav=e.target.closest('.nav');
