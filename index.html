@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3156d9">
+<title>BinhSon Connect — Cộng đồng trường học</title>
+<style>
+:root{--blue:#3156d9;--ink:#172033;--muted:#718096;--bg:#f4f6fb;--line:#e8ebf3;--card:#fff;--soft:#edf2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.top{height:66px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.topin{max-width:1180px;height:100%;margin:auto;padding:0 22px;display:flex;align-items:center;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px;white-space:nowrap}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#4775ff,#263eb4);color:white;display:grid;place-items:center;font-weight:900}.search{flex:1;max-width:430px;background:#f3f5fa;border:1px solid transparent;border-radius:13px;padding:10px 14px;outline:none}.search:focus{border-color:#b9c8ff;background:#fff}.topright{margin-left:auto;display:flex;gap:10px;align-items:center}.btn{padding:10px 15px;border-radius:11px;font-weight:700}.primary{background:var(--blue);color:white}.light{background:var(--soft);color:var(--blue)}.plain{background:#f3f5f9;color:#344054}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#dfe7ff;color:#2849bd;font-weight:800}.layout{max-width:1180px;margin:25px auto;padding:0 22px;display:grid;grid-template-columns:230px minmax(0,620px) 260px;gap:22px}.panel,.post,.composer,.hero{background:var(--card);border:1px solid var(--line);border-radius:17px}.side{position:sticky;top:88px;align-self:start;padding:14px}.nav{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:11px;color:#596579;font-weight:650;margin:3px 0}.nav.active{background:var(--soft);color:var(--blue)}.nav{cursor:pointer;user-select:none}.nav:hover{background:#f5f7fc}.explore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.explore-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;text-align:left}.explore-card b{display:block;margin:7px 0 3px}.explore-card small{color:var(--muted)}.backfeed{margin:0 0 12px;background:var(--soft);color:var(--blue);padding:8px 12px;border-radius:9px}@media(max-width:620px){.explore-grid{grid-template-columns:1fr 1fr}}.nav span{font-size:18px;width:23px}.sidehint{border-top:1px solid var(--line);margin-top:14px;padding:14px 8px 4px;color:var(--muted);font-size:12px}.hero{padding:21px 22px;margin-bottom:16px;background:linear-gradient(115deg,#263fba,#5279f5);color:white;border:0;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:190px;height:190px;border:28px solid #ffffff18;border-radius:50%;right:-42px;top:-80px}.hero h1{font-size:24px;margin:0 0 5px}.hero p{margin:0;color:#e1e8ff}.composer{padding:16px;margin-bottom:16px}.compose-top{display:flex;gap:11px;align-items:center}.compose-open{flex:1;text-align:left;border-radius:22px;background:#f4f6fa;color:#8993a5;padding:11px 15px}.compose-actions{display:flex;gap:8px;margin:13px 0 0 48px}.compose-actions button{background:#fff;color:#64748b;padding:7px 10px;border-radius:9px}.feedhead{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}.feedhead h2{font-size:17px;margin:0}.post{padding:17px;margin-bottom:14px}.posthead{display:flex;align-items:center;gap:10px}.who{font-weight:750}.meta{font-size:12px;color:var(--muted)}.dots{margin-left:auto;background:none;color:#8390a3;font-size:20px}.post h3{font-size:16px;margin:13px 0 5px}.post p{margin:5px 0 12px;white-space:pre-wrap}.postimg{width:100%;max-height:370px;object-fit:cover;border-radius:13px;background:#eef1f7}.postfoot{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.postfoot button{background:#f7f8fb;color:#64748b;border-radius:9px;padding:8px 12px}.postfoot button.liked{background:#fff0f2;color:#dc3653}.right{padding:16px}.right h3{font-size:14px;margin:0 0 12px}.person{display:flex;align-items:center;gap:9px;margin:12px 0}.person small{display:block;color:var(--muted)}.tag{font-size:11px;background:#eef2ff;color:#3959c8;padding:4px 7px;border-radius:7px}.notice{background:#f8faff;border:1px solid #e5ebff;border-radius:12px;padding:12px;font-size:12px;color:#61708b;margin-top:15px}.empty{text-align:center;color:var(--muted);padding:30px}.modalback{position:fixed;inset:0;background:#11182780;display:none;place-items:center;padding:16px;z-index:10}.modalback.show{display:grid}.modal{background:white;width:min(540px,100%);border-radius:18px;padding:20px;box-shadow:0 20px 70px #10182840}.modal h2{margin:0 0 15px}.field{display:block;margin:12px 0}.field span{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #dce2ed;border-radius:10px;padding:11px;outline:none}.field textarea{min-height:120px;resize:vertical}.modalrow{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.close{float:right;background:#f3f5f9;border-radius:9px;padding:6px 10px}.authbox{max-width:420px;margin:70px auto;padding:25px}.hidden{display:none!important}.footnote{font-size:11px;color:#8993a5;text-align:center;margin:25px 0}
+@media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr)}.right{display:none}}@media(max-width:620px){.topin{padding:0 13px;gap:10px}.brand{font-size:16px}.search{display:none}.topright .light{display:none}.layout{display:block;padding:0 12px;margin:14px auto}.side{display:none}.hero{padding:18px}.hero h1{font-size:21px}.post,.composer{border-radius:14px}.post{padding:14px}.compose-actions{margin-left:0}.topright{gap:5px}.btn{padding:9px 11px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+ <div class="brand"><div class="logo">B</div>BinhSon Connect</div>
+ <input class="search" id="search" placeholder="Tìm bài viết, chủ đề...">
+ <div class="topright"><button class="btn light" id="loginBtn">Đăng nhập</button><button class="btn primary" id="signupBtn">Tham gia</button><div class="avatar hidden" id="userAvatar">BS</div></div>
+</div></header>
+<div id="app">
+<div class="layout">
+ <aside class="panel side">
+  <div class="nav active" data-view="home"><span>⌂</span>Bảng tin</div><div class="nav" data-view="explore"><span>⌕</span>Khám phá</div><div class="nav" data-view="category" data-category="Học tập"><span>▣</span>Học tập</div><div class="nav" data-view="category" data-category="Hoạt động trường"><span>♧</span>Hoạt động trường</div><div class="nav" data-view="category" data-category="Thành tích"><span>☆</span>Thành tích</div>
+  <div class="sidehint">CỘNG ĐỒNG BINH SƠN<br><br>Nơi chia sẻ kiến thức, khoảnh khắc và câu chuyện học đường.</div>
+ </aside>
+ <main>
+  <section class="hero"><h1>Kết nối, chia sẻ, cùng phát triển.</h1><p>Mỗi câu chuyện học đường đều đáng được lan tỏa.</p></section>
+  <section class="composer"><div class="compose-top"><div class="avatar" id="composeAvatar">?</div><button class="compose-open" id="openPost">Bạn đang muốn chia sẻ điều gì?</button></div><div class="compose-actions"><button id="photoBtn">▧ Ảnh</button><button id="writeBtn">✎ Bài viết</button></div></section>
+  <div class="feedhead"><h2>Bài viết cộng đồng</h2><select id="sort" class="tag"><option value="new">Mới nhất</option><option value="old">Cũ nhất</option></select></div>
+  <div id="feed"></div>
+  <div class="footnote">BinhSon Connect · Cộng đồng học đường văn minh và tích cực</div>
+ </main>
+ <aside class="panel right"><h3>Gợi ý cộng đồng</h3><div class="person"><div class="avatar">📚</div><div><b>Góc học tập</b><small>Chia sẻ kiến thức và tài liệu</small></div></div><div class="person"><div class="avatar">🎨</div><div><b>Sáng tạo học đường</b><small>Ảnh, dự án và ý tưởng</small></div></div><div class="person"><div class="avatar">🏫</div><div><b>Hoạt động Bình Sơn</b><small>Tin tức và sự kiện trường lớp</small></div></div><div class="notice"><b>Quy tắc cộng đồng</b><br>Hãy tôn trọng người khác. Không đăng thông tin riêng tư, nội dung xúc phạm hoặc hình ảnh khi chưa được đồng ý.</div></aside>
+</div></div>
+<div class="modalback" id="modalBack"><div class="modal" id="modal"></div></div>
+<input type="file" id="imageFile" accept="image/*" hidden>
+<script>
+const $=s=>document.querySelector(s);
+let user=JSON.parse(localStorage.getItem('bs_user')||'null');
+let posts=JSON.parse(localStorage.getItem('bs_posts')||'[]');
+let activeView='home', activeCategory='';
+const samples=[
+{id:'sample1',name:'Ban biên tập BinhSon Connect',initial:'B',time:'Bài viết mẫu',title:'Chào mừng đến với BinhSon Connect!',body:'Đây là không gian cộng đồng để học sinh và thầy cô chia sẻ hình ảnh, bài viết, kiến thức và những hoạt động ý nghĩa trong trường học. Hãy đăng nhập để tạo bài viết đầu tiên nhé!',category:'Cộng đồng',likes:8,liked:false,comments:[]},
+{id:'sample2',name:'Góc học tập',initial:'📘',time:'Bài viết mẫu',title:'Một góc nhỏ để cùng nhau tiến bộ',body:'Bạn có thể chia sẻ mẹo học tập, tài liệu tự biên soạn, sản phẩm STEM hoặc những khoảnh khắc đáng nhớ trong hành trình học tập.',category:'Học tập',likes:5,liked:false,comments:[]}
+];
+function save(){localStorage.setItem('bs_posts',JSON.stringify(posts))}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ let q=($('#search').value||'').toLowerCase();
+ let source=posts.length?posts:samples;
+ let list=source.filter(p=>(p.title+' '+p.body+' '+p.name+' '+p.category).toLowerCase().includes(q));
+ if(activeView==='category') list=list.filter(p=>(p.category||'').toLowerCase()===activeCategory.toLowerCase());
+ if($('#sort').value==='old') list=list.slice().reverse();
+ const heading=activeView==='explore'?'Khám phá chủ đề':activeView==='category'?activeCategory:'Bài viết cộng đồng';
+ $('.feedhead h2').textContent=heading;
+ if(activeView==='explore'){
+  const cats=[['📚','Học tập','Trao đổi kiến thức, tài liệu và mẹo học.'],['🏫','Hoạt động trường','Sự kiện, câu lạc bộ và hoạt động tập thể.'],['🏅','Thành tích','Ghi lại những dấu mốc đáng tự hào.'],['💡','Chia sẻ kiến thức','Ý tưởng, dự án và điều bạn vừa khám phá.'],['🌿','Khác','Những câu chuyện học đường khác.']];
+  $('#feed').innerHTML=`<div class="explore-grid">${cats.map(c=>`<button class="explore-card" data-explore-category="${c[1]}"><span style="font-size:25px">${c[0]}</span><b>${c[1]}</b><small>${c[2]}</small></button>`).join('')}</div><div class="meta">Chọn một chủ đề để xem các bài viết liên quan.</div>`;
+  return;
+ }
+ $('#feed').innerHTML=list.length?list.map(p=>`<article class="post"><div class="posthead"><div class="avatar">${safe(p.initial||'BS')}</div><div><div class="who">${safe(p.name)}</div><div class="meta">${safe(p.time)} · ${safe(p.category||'Cộng đồng')}</div></div><button class="dots" data-delete="${p.id}" title="Xóa bài">⋯</button></div><h3>${safe(p.title)}</h3><p>${safe(p.body)}</p>${p.image?`<img class="postimg" src="${p.image}" alt="Ảnh bài viết">`:''}<div class="postfoot"><button class="${p.liked?'liked':''}" data-like="${p.id}">♡ ${p.likes||0} Thích</button><button data-comment="${p.id}">▢ Bình luận (${(p.comments||[]).length})</button><button data-share="${p.id}">↗ Chia sẻ</button></div>${(p.comments||[]).map(c=>`<div class="meta" style="margin-top:9px"><b>${safe(c.name)}:</b> ${safe(c.text)}</div>`).join('')}</article>`).join(''):'<div class="panel empty">Chưa có bài viết trong chủ đề này. Hãy là người đầu tiên chia sẻ nhé!</div>';
+}
+function initials(n){return (n||'BS').trim().split(/\s+/).slice(-2).map(x=>x[0]).join('').toUpperCase()}
+function updateUser(){if(user){$('#loginBtn').classList.add('hidden');$('#signupBtn').classList.add('hidden');$('#userAvatar').classList.remove('hidden');$('#userAvatar').textContent=initials(user.name);$('#composeAvatar').textContent=initials(user.name)}else{$('#loginBtn').classList.remove('hidden');$('#signupBtn').classList.remove('hidden');$('#userAvatar').classList.add('hidden');$('#composeAvatar').textContent='?'}}
+function showModal(content){$('#modal').innerHTML=content;$('#modalBack').classList.add('show')}
+function closeModal(){$('#modalBack').classList.remove('show')}
+function auth(mode){showModal(`<button class="close" id="close">Đóng</button><h2>${mode==='login'?'Đăng nhập':'Tạo tài khoản'}</h2><p class="meta">Tài khoản bản xem trước được lưu trên thiết bị hiện tại.</p><label class="field"><span>Họ và tên</span><input id="authName" placeholder="Nguyễn Văn A" ${mode==='login'?'class="hidden"':''}></label><label class="field"><span>Email</span><input id="authEmail" type="email" placeholder="ban@example.com"></label><label class="field"><span>Mật khẩu</span><input id="authPass" type="password" placeholder="Ít nhất 6 ký tự"></label><div class="modalrow"><button class="btn primary" id="authSubmit">${mode==='login'?'Đăng nhập':'Tạo tài khoản'}</button></div>`);$('#close').onclick=closeModal;$('#authSubmit').onclick=()=>{let email=$('#authEmail').value.trim(),pass=$('#authPass').value,name=$('#authName').value.trim();if(!email||pass.length<6||(mode==='signup'&&!name)){alert('Vui lòng nhập đầy đủ thông tin; mật khẩu tối thiểu 6 ký tự.');return}let accounts=JSON.parse(localStorage.getItem('bs_accounts')||'{}');if(mode==='signup'){if(accounts[email])return alert('Email này đã được đăng ký trên thiết bị.');accounts[email]={name,pass};localStorage.setItem('bs_accounts',JSON.stringify(accounts));user={name,email}}else{if(!accounts[email]||accounts[email].pass!==pass)return alert('Thông tin đăng nhập không đúng trên thiết bị này.');user={name:accounts[email].name,email}}localStorage.setItem('bs_user',JSON.stringify(user));closeModal();updateUser();render()}}
+function composer(){if(!user){auth('login');return}showModal(`<button class="close" id="close">Đóng</button><h2>Tạo bài viết</h2><label class="field"><span>Tiêu đề</span><input id="postTitle" maxlength="120" placeholder="Bạn muốn chia sẻ điều gì?"></label><label class="field"><span>Nội dung</span><textarea id="postBody" maxlength="5000" placeholder="Viết nội dung bài viết..."></textarea></label><label class="field"><span>Chủ đề</span><select id="postCategory"><option>Học tập</option><option>Hoạt động trường</option><option>Thành tích</option><option>Chia sẻ kiến thức</option><option>Khác</option></select></label><label class="field"><span>Hình ảnh (tùy chọn)</span><input id="postImage" type="file" accept="image/*"></label><div class="modalrow"><button class="btn primary" id="publish">Đăng bài</button></div>`);$('#close').onclick=closeModal;$('#publish').onclick=()=>{let title=$('#postTitle').value.trim(),body=$('#postBody').value.trim(),file=$('#postImage').files[0];if(!title||!body)return alert('Hãy nhập tiêu đề và nội dung.');const add=image=>{posts.unshift({id:'p'+Date.now(),name:user.name,initial:initials(user.name),time:new Date().toLocaleString('vi-VN'),title,body,image,category:$('#postCategory').value,likes:0,liked:false,comments:[]});save();closeModal();render()};if(file){if(file.size>1500000)return alert('Ảnh xem trước tối đa 1,5 MB.');let r=new FileReader();r.onload=()=>add(r.result);r.readAsDataURL(file)}else add(null)}}
+
+document.querySelector('.side').addEventListener('click',e=>{
+ const nav=e.target.closest('.nav');
+ if(!nav)return;
+ document.querySelectorAll('.side .nav').forEach(n=>n.classList.remove('active'));
+ nav.classList.add('active');
+ activeView=nav.dataset.view||'home';
+ activeCategory=nav.dataset.category||'';
+ render();
+});
+$('#feed').addEventListener('click',e=>{
+ const card=e.target.closest('[data-explore-category]');
+ if(!card)return;
+ activeView='category'; activeCategory=card.dataset.exploreCategory;
+ document.querySelectorAll('.side .nav').forEach(n=>n.classList.remove('active'));
+ const matching=[...document.querySelectorAll('.side .nav')].find(n=>(n.dataset.category||'').toLowerCase()===activeCategory.toLowerCase());
+ if(matching)matching.classList.add('active');
+ render();
+});
+
+$('#loginBtn').onclick=()=>auth('login');$('#signupBtn').onclick=()=>auth('signup');$('#openPost').onclick=composer;$('#writeBtn').onclick=composer;$('#photoBtn').onclick=composer;$('#search').oninput=render;$('#sort').onchange=render;
+$('#userAvatar').onclick=()=>{
+ showModal(`<button class="close" id="close">Đóng</button><h2>Tài khoản</h2><p>${safe(user.name)}<br><span class="meta">${safe(user.email)}</span></p><button class="btn plain" id="logout">Đăng xuất</button>`);
+ $('#close').onclick=closeModal;
+ $('#logout').onclick=()=>{user=null;localStorage.removeItem('bs_user');closeModal();updateUser()};
+};
+$('#feed').addEventListener('click',e=>{let like=e.target.dataset.like,comment=e.target.dataset.comment,del=e.target.dataset.delete,share=e.target.dataset.share;if(like){if(!user)return auth('login');let p=posts.find(x=>x.id===like);if(p){p.liked=!p.liked;p.likes=Math.max(0,(p.likes||0)+(p.liked?1:-1));save();render()}}if(comment){if(!user)return auth('login');let p=posts.find(x=>x.id===comment);let t=prompt('Nhập bình luận:');if(t&&p){p.comments=p.comments||[];p.comments.push({name:user.name,text:t});save();render()}}if(del){let p=posts.find(x=>x.id===del);if(p&&user&&p.name===user.name&&confirm('Xóa bài viết này?')){posts=posts.filter(x=>x.id!==del);save();render()}else if(p)alert('Bạn chỉ có thể xóa bài do mình đăng.')}if(share){let p=posts.find(x=>x.id===share);if(p&&navigator.share)navigator.share({title:p.title,text:p.body}).catch(()=>{});else if(p)alert('Hãy sao chép nội dung bài viết để chia sẻ: '+p.title)}});
+$('#modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()};
+updateUser();render();
+</script>
+</body></html>
