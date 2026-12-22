@@ -654,7 +654,174 @@ async function composer() {
         }
     };
 }
+// ADMIN: QUẢN LÝ BÀI VIẾT CHỜ DUYỆT
+async function adminPanel() {
+    if (!user || user.role !== 'admin') {
+        alert('Bạn không có quyền quản trị.');
+        return;
+    }
 
+    showModal(`
+        <button class="close" id="close">Đóng</button>
+        <h2>Quản lý bài viết</h2>
+        <p class="meta">Danh sách bài viết đang chờ quản trị viên duyệt.</p>
+        <div id="pendingList">Đang tải bài viết...</div>
+    `);
+
+    $('#close').onclick = closeModal;
+
+    const list = $('#pendingList');
+
+    try {
+        const { data, error } = await supabaseClient
+            .from('posts')
+            .select('id, user_id, title, body, category, created_at')
+            .eq('status', 'pending')
+            .order('created_at', { ascending: true });
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+            list.innerHTML = `
+                <div class="empty">
+                    Hiện không có bài viết nào chờ duyệt.
+                </div>
+            `;
+            return;
+        }
+
+        const userIds = [...new Set(data.map(p => p.user_id))];
+
+        const { data: profiles, error: profileError } =
+            await supabaseClient
+                .from('profiles')
+                .select('id, display_name')
+                .in('id', userIds);
+
+        if (profileError) throw profileError;
+
+        const profileMap = {};
+        (profiles || []).forEach(p => {
+            profileMap[p.id] = p.display_name || 'Thành viên';
+        });
+
+        const postIds = data.map(p => p.id);
+
+        const { data: imageRows, error: imageError } =
+            await supabaseClient
+                .from('post_images')
+                .select('post_id, storage_path')
+                .in('post_id', postIds);
+
+        if (imageError) throw imageError;
+
+        const imageMap = {};
+
+        await Promise.all((imageRows || []).map(async row => {
+            const { data: signed, error } =
+                await supabaseClient.storage
+                    .from('post-images')
+                    .createSignedUrl(row.storage_path, 3600);
+
+            if (error) return;
+
+            if (!imageMap[row.post_id]) {
+                imageMap[row.post_id] = [];
+            }
+
+            imageMap[row.post_id].push(signed.signedUrl);
+        }));
+
+        list.innerHTML = data.map(p => `
+            <article class="post">
+                <div class="who">
+                    ${safe(profileMap[p.user_id] || 'Thành viên')}
+                </div>
+
+                <div class="meta">
+                    ${safe(new Date(p.created_at).toLocaleString('vi-VN'))}
+                    · ${safe(p.category || 'Cộng đồng')}
+                </div>
+
+                <h3>${safe(p.title)}</h3>
+                <p>${safe(p.body)}</p>
+
+                ${(imageMap[p.id] || []).length ? `
+                    <div class="image-grid">
+                        ${imageMap[p.id].map(url => `
+                            <img src="${url}" alt="Ảnh bài viết">
+                        `).join('')}
+                    </div>
+                ` : ''}
+
+                <div class="modalrow">
+                    <button class="btn plain"
+                        data-admin-action="reject"
+                        data-id="${safe(p.id)}">
+                        Từ chối
+                    </button>
+
+                    <button class="btn primary"
+                        data-admin-action="approve"
+                        data-id="${safe(p.id)}">
+                        Duyệt bài
+                    </button>
+                </div>
+            </article>
+        `).join('');
+
+        list.onclick = async e => {
+            const button = e.target.closest('[data-admin-action]');
+            if (!button) return;
+
+            const id = button.dataset.id;
+            const action = button.dataset.adminAction;
+
+            const status = action === 'approve'
+                ? 'published'
+                : 'archived';
+
+            const message = action === 'approve'
+                ? 'Bạn chắc chắn muốn duyệt bài viết này?'
+                : 'Bạn chắc chắn muốn từ chối bài viết này?';
+
+            if (!confirm(message)) return;
+
+            button.disabled = true;
+            button.textContent = 'Đang xử lý...';
+
+            try {
+                const { error } = await supabaseClient
+                    .from('posts')
+                    .update({ status })
+                    .eq('id', id);
+
+                if (error) throw error;
+
+                alert(
+                    action === 'approve'
+                        ? 'Đã duyệt bài viết!'
+                        : 'Đã từ chối bài viết!'
+                );
+
+                await loadPosts();
+                await adminPanel();
+
+            } catch (error) {
+                alert('Không thể cập nhật: ' + error.message);
+                button.disabled = false;
+                button.textContent =
+                    action === 'approve' ? 'Duyệt bài' : 'Từ chối';
+            }
+        };
+
+    } catch (error) {
+        console.error('Lỗi quản lý bài viết:', error);
+        list.innerHTML = `
+            <p class="meta">Không thể tải bài viết: ${safe(error.message)}</p>
+        `;
+    }
+}
 
 document.querySelector('.side').addEventListener('click',e=>{
  const nav=e.target.closest('.nav');
@@ -688,6 +855,11 @@ $('#userAvatar').onclick = () => {
             <span class="meta">${safe(user.email)}</span>
         </p>
         <p class="meta">Vai trò: ${safe(user.role)}</p>
+        ${user.role === 'admin' ? `
+    <button class="btn light" id="adminManage">
+        ⚙ Quản lý bài viết
+    </button>
+` : ''}
        <button class="btn primary" id="changePassword">
     Đổi mật khẩu
 </button>
@@ -699,6 +871,9 @@ $('#userAvatar').onclick = () => {
 
     
 $('#close').onclick = closeModal;
+    if (user.role === 'admin') {
+    $('#adminManage').onclick = adminPanel;
+}
 
 // Chức năng đổi mật khẩu
 $('#changePassword').onclick = () => {
