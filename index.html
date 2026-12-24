@@ -69,7 +69,88 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.top{he
  width:25px;
  height:25px;
 }.postfoot{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.postfoot button{background:#f7f8fb;color:#64748b;border-radius:9px;padding:8px 12px}.postfoot button.liked{background:#fff0f2;color:#dc3653}.right{padding:16px}.right h3{font-size:14px;margin:0 0 12px}.person{display:flex;align-items:center;gap:9px;margin:12px 0}.person small{display:block;color:var(--muted)}.tag{font-size:11px;background:#eef2ff;color:#3959c8;padding:4px 7px;border-radius:7px}.notice{background:#f8faff;border:1px solid #e5ebff;border-radius:12px;padding:12px;font-size:12px;color:#61708b;margin-top:15px}.empty{text-align:center;color:var(--muted);padding:30px}.modalback{position:fixed;inset:0;background:#11182780;display:none;place-items:center;padding:16px;z-index:10}.modalback.show{display:grid}.modal{background:white;width:min(540px,100%);border-radius:18px;padding:20px;box-shadow:0 20px 70px #10182840}.modal h2{margin:0 0 15px}.field{display:block;margin:12px 0}.field span{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #dce2ed;border-radius:10px;padding:11px;outline:none}.field textarea{min-height:120px;resize:vertical}.modalrow{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.close{float:right;background:#f3f5f9;border-radius:9px;padding:6px 10px}.authbox{max-width:420px;margin:70px auto;padding:25px}.hidden{display:none!important}.footnote{font-size:11px;color:#8993a5;text-align:center;margin:25px 0}
-@media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr)}.right{display:none}}@media(max-width:620px){.topin{padding:0 13px;gap:10px}.brand{font-size:16px}.search{display:none}.topright .light{display:none}.layout{display:block;padding:0 12px;margin:14px auto}.side{display:none}.hero{padding:18px}.hero h1{font-size:21px}.post,.composer{border-radius:14px}.post{padding:14px}.compose-actions{margin-left:0}.topright{gap:5px}.btn{padding:9px 11px}}
+@media(max-width:900px){
+    .layout{
+        grid-template-columns:190px minmax(0,1fr);
+    }
+
+    .right{
+        display:none;
+    }
+}
+
+@media(max-width:620px){
+
+    .topin{
+        padding:0 8px;
+        gap:6px;
+        width:100%;
+    }
+
+    .brand{
+        font-size:12px;
+        gap:5px;
+        min-width:0;
+        flex-shrink:1;
+    }
+
+    .logo{
+        width:30px;
+        height:30px;
+        flex-shrink:0;
+    }
+
+    .search{
+        display:none;
+    }
+
+    .topright{
+        margin-left:auto;
+        gap:4px;
+        flex-shrink:0;
+    }
+
+    .topright .btn{
+        display:inline-block !important;
+        padding:7px 7px;
+        font-size:10px;
+        white-space:nowrap;
+    }
+
+    .topright .light{
+        display:inline-block !important;
+    }
+
+    .layout{
+        display:block;
+        padding:0 12px;
+        margin:14px auto;
+    }
+
+    .side{
+        display:none;
+    }
+
+    .hero{
+        padding:18px;
+    }
+
+    .hero h1{
+        font-size:21px;
+    }
+
+    .post,.composer{
+        border-radius:14px;
+    }
+
+    .post{
+        padding:14px;
+    }
+
+    .compose-actions{
+        margin-left:0;
+    }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
