@@ -477,10 +477,11 @@ function auth(mode) {
                         email,
                         password,
                         options: {
-                            data: {
-                                display_name: name
-                            }
-                        }
+    data: {
+        display_name: name
+    },
+    emailRedirectTo: 'https://tn871796-prog.github.io/binhson-connect/'
+}
                     });
 
                 if (error) throw error;
